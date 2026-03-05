@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}All Items - Campus Lost & Found{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 4rem;">
+    <div class="section-header" style="margin-bottom: 3rem;">
+        <div>
+            <h1 style="font-size: 2.5rem; font-weight: 800; color: var(--text-dark);">All Lost & Found Records</h1>
+            <p style="color: var(--text-muted);">Browse all items reported on campus. Use the identifiers to find your
+                belongings.</p>
+        </div>
+        <div style="display: flex; gap: 1rem;">
+            <a href="/report_lost" class="btn btn-primary">Report Lost</a>
+            <a href="/report_found" class="btn btn-outline">Report Found</a>
+        </div>
+    </div>
+
+    <!-- Combined Vertical List -->
+    <div class="vertical-list">
+        {% for item in items %}
+        <div class="horizon-card glass">
+            <img src="{{ url_for('static', filename='uploads/' + (item['item_image'] if item['item_image'] else 'default.png')) }}"
+                alt="{{ item['item_name'] }}">
+            <div class="horizon-card-body">
+                <span class="tag-badge {% if item['status'] == 'Lost' %}tag-lost{% else %}tag-found{% endif %}">
+                    {{ item['status'] }} Report
+                </span>
+                <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-dark);">{{
+                    item['item_name'] }}</h3>
+
+                <div style="margin-bottom: 1rem;">
+                    <span class="detail-label">Item Description</span>
+                    <p>{{ item['description'] }}</p>
+                </div>
+
+                <div style="display: flex; gap: 2rem; align-items: flex-end;">
+                    <div>
+                        <span class="detail-label">Location</span>
+                        <span style="font-size: 0.9rem; font-weight: 500;">📍 {{ item['location'] }}</span>
+                    </div>
+                    <div>
+                        <span class="detail-label">Reported Date</span>
+                        <span style="font-size: 0.9rem; font-weight: 500;">📅 {{ item['date'] }}</span>
+                    </div>
+                    <a href="/item/{{ item['id'] }}" class="btn btn-outline" style="margin-left: auto;">View Details</a>
+                </div>
+            </div>
+
+            {% if item['status'] == 'Found' and item['finder_name'] %}
+            <div class="finder-portrait-box">
+                <img src="{{ url_for('static', filename='uploads/' + (item['finder_photo'] if item['finder_photo'] else 'default_profile.png')) }}"
+                    class="finder-img" alt="{{ item['finder_name'] }}">
+                <div class="finder-info">
+                    <span
+                        style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Found
+                        By</span>
+                    <h4>{{ item['finder_name'] }}</h4>
+                    <p class="finder-msg">✨ Thank you for your help!</p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

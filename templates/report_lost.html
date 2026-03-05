@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Report Lost - Campus Lost & Found{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 6rem 0;">
+    <div style="max-width: 650px; margin: 0 auto;" class="glass">
+        <div style="padding: 3rem;">
+            <h2 style="font-size: 2rem; font-weight: 800; text-align: center; margin-bottom: 0.5rem;">Report a Lost Item
+            </h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 2.5rem;">Fill out the details below
+                to help our community identify your item.</p>
+
+            <form method="POST" enctype="multipart/form-data"
+                style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div class="form-group">
+                    <label
+                        style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem;">What
+                        did you lose?</label>
+                    <input type="text" name="item_name" placeholder="e.g. Silver AirPods Case, Blue Backpack"
+                        style="width: 100%; padding: 0.8rem 1rem; border-radius: var(--radius-md); border: 1.5px solid #e2e8f0; outline: none; transition: border-color 0.2s;"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label
+                        style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem;">Description</label>
+                    <textarea name="description" placeholder="Any scratches, brand names, or identifying marks?"
+                        rows="4"
+                        style="width: 100%; padding: 0.8rem 1rem; border-radius: var(--radius-md); border: 1.5px solid #e2e8f0; outline: none; font-family: inherit;"
+                        required></textarea>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <div class="form-group">
+                        <label
+                            style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem;">Last
+                            Seen Location</label>
+                        <input type="text" name="location" placeholder="e.g. Science Lab 4B"
+                            style="width: 100%; padding: 0.8rem 1rem; border-radius: var(--radius-md); border: 1.5px solid #e2e8f0; outline: none;"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label
+                            style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem;">Date
+                            Lost</label>
+                        <input type="date" name="date"
+                            style="width: 100%; padding: 0.8rem 1rem; border-radius: var(--radius-md); border: 1.5px solid #e2e8f0; outline: none;"
+                            required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label
+                        style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem;">Item
+                        Image (Optional)</label>
+                    <input type="file" name="image" accept="image/*"
+                        style="width: 100%; font-size: 0.85rem; color: var(--text-muted);">
+                </div>
+
+                <button type="submit" class="btn btn-primary"
+                    style="justify-content: center; padding: 1rem; font-size: 1rem; margin-top: 1rem;">Submit Lost
+                    Report</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

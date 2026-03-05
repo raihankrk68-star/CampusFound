@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Campus Lost & Found{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <nav class="navbar glass">
+        <div class="container">
+            <a href="/" class="logo">🔍 Campus<span>Lost</span></a>
+            <div class="nav-links">
+                <a href="/" class="nav-item">🏠 Home</a>
+                <a href="/items" class="nav-item">📦 Lost Items</a>
+                <a href="/items" class="nav-item">✅ Found Items</a>
+                <a href="/report_lost" class="nav-item">📝 Report Lost</a>
+                <a href="/report_found" class="nav-item">💡 Report Found</a>
+                <a href="#" class="btn btn-outline" style="margin-left: 1rem;">Login / Register</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="logo" style="margin-bottom: 1rem;">🔍 Campus<span>Lost</span></h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; max-width: 320px;">A modern community-driven
+                        platform helping university students recover lost items and appreciate our campus helpers.</p>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1rem; font-size: 1rem;">Quick Links</h4>
+                    <ul style="list-style: none; font-size: 0.9rem;">
+                        <li style="margin-bottom: 0.5rem;"><a href="/"
+                                style="color: var(--text-muted); text-decoration: none;">Home</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="/items"
+                                style="color: var(--text-muted); text-decoration: none;">Browse Items</a></li>
+                        <li style="margin-bottom: 0.5rem;"><a href="/report_lost"
+                                style="color: var(--text-muted); text-decoration: none;">Report Lost</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1rem; font-size: 1rem;">Contact Support</h4>
+                    <ul style="list-style: none; font-size: 0.9rem; color: var(--text-muted);">
+                        <li style="margin-bottom: 0.5rem;">📧 helpdesk@campus.edu</li>
+                        <li style="margin-bottom: 0.5rem;">🏢 Library South, Room 102</li>
+                    </ul>
+                </div>
+            </div>
+            <div
+                style="text-align: center; border-top: 1px solid #f1f5f9; padding-top: 2rem; color: var(--text-muted); font-size: 0.8rem;">
+                &copy; 2026 Campus Lost & Found. Built for safer campuses.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('scrolled');
+                nav.style.background = 'rgba(255, 255, 255, 0.9)';
+            } else {
+                nav.classList.remove('scrolled');
+                nav.style.background = 'rgba(255, 255, 255, 0.75)';
+            }
+        });
+    </script>
+</body>
+
+</html>

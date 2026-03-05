@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Report Found - Campus Lost & Found{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 6rem 0;">
+    <div style="max-width: 650px; margin: 0 auto;" class="glass">
+        <div style="padding: 3rem;">
+            <h2 style="font-size: 2rem; font-weight: 800; text-align: center; margin-bottom: 0.5rem;">I Found Something!
+            </h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 2.5rem;">Thank you for helping our
+                community. Please provide the item and your details below.</p>
+
+            <form method="POST" enctype="multipart/form-data"
+                style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <h3
+                    style="font-size: 0.9rem; font-weight: 800; text-transform: uppercase; color: var(--primary); letter-spacing: 0.05em; margin-bottom: -0.5rem;">
+                    Item Information</h3>
+
+                <div class="form-group">
+                    <label
+                        style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem;">Item
+                        Name</label>
+                    <input type="text" name="item_name" placeholder="e.g. Lost Keys with Blue Fob"
+                        style="width: 100%; padding: 0.8rem 1rem; border-radius: var(--radius-md); border: 1.5px solid #e2e8f0; outline: none;"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label
+                        style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem;">Where
+                        was it found?</label>
+                    <input type="text" name="location" placeholder="e.g. Near Cafeteria Entrance"
+                        style="width: 100%; padding: 0.8rem 1rem; border-radius: var(--radius-md); border: 1.5px solid #e2e8f0; outline: none;"
+                        required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <div class="form-group">
+                        <label
+                            style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem;">Date
+                            Found</label>
+                        <input type="date" name="date"
+                            style="width: 100%; padding: 0.8rem 1rem; border-radius: var(--radius-md); border: 1.5px solid #e2e8f0; outline: none;"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label
+                            style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem;">Item
+                            Photo</label>
+                        <input type="file" name="image" accept="image/*"
+                            style="width: 100%; font-size: 0.85rem; color: var(--text-muted);">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label
+                        style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem;">Brief
+                        Description</label>
+                    <textarea name="description" placeholder="Mention item condition or where it's being held." rows="2"
+                        style="width: 100%; padding: 0.8rem 1rem; border-radius: var(--radius-md); border: 1.5px solid #e2e8f0; outline: none; font-family: inherit;"></textarea>
+                </div>
+
+                <hr style="margin: 1.5rem 0; border: none; border-top: 1.5px dashed #e2e8f0;">
+                <h3
+                    style="font-size: 0.9rem; font-weight: 800; text-transform: uppercase; color: var(--primary); letter-spacing: 0.05em; margin-bottom: -0.5rem;">
+                    Finder Details (Appreciation Section)</h3>
+
+                <div class="form-group">
+                    <label
+                        style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem;">Your
+                        Name</label>
+                    <input type="text" name="finder_name" placeholder="Rahul Sharma"
+                        style="width: 100%; padding: 0.8rem 1rem; border-radius: var(--radius-md); border: 1.5px solid #e2e8f0; outline: none;"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label
+                        style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem;">Contact
+                        Info (Optional)</label>
+                    <input type="text" name="finder_contact" placeholder="Email or Phone"
+                        style="width: 100%; padding: 0.8rem 1rem; border-radius: var(--radius-md); border: 1.5px solid #e2e8f0; outline: none;">
+                </div>
+
+                <div class="form-group">
+                    <label
+                        style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.5rem;">Your
+                        Photo (For the helper wall!)</label>
+                    <input type="file" name="finder_photo" accept="image/*"
+                        style="width: 100%; font-size: 0.85rem; color: var(--text-muted);">
+                </div>
+
+                <button type="submit" class="btn btn-primary"
+                    style="justify-content: center; padding: 1.25rem; font-size: 1.1rem; margin-top: 1rem; background: var(--accent-success); border-color: var(--accent-success);">Submit
+                    Found Report ✨</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

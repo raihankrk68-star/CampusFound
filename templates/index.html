@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <header class="hero">
+        <h1>Lost Something on Campus?</h1>
+        <p>Report lost items or help others recover their belongings quickly and easily.</p>
+        <div class="hero-actions">
+            <a href="/report_lost" class="btn btn-primary" style="padding: 0.75rem 2rem;">Report Lost Item</a>
+            <a href="/report_found" class="btn btn-outline" style="padding: 0.75rem 2rem;">Report Found Item</a>
+        </div>
+    </header>
+
+    <!-- Bento Grid Feature Section -->
+    <div class="bento-grid">
+        <div class="bento-card glass">
+            <div>
+                <div class="bento-icon">📝</div>
+                <h3 class="bento-title">Report Lost</h3>
+                <p class="bento-desc">Didn't find what you're looking for? Submit a detailed report.</p>
+            </div>
+            <a href="/report_lost" class="btn btn-primary"
+                style="margin-top: 1.5rem; width: fit-content; font-size: 0.8rem;">Submit Report</a>
+        </div>
+
+        <div class="bento-card glass">
+            <div>
+                <div class="bento-icon">💡</div>
+                <h3 class="bento-title">I Found Item</h3>
+                <p class="bento-desc">Found something? Report it here to help a fellow student.</p>
+            </div>
+            <a href="/report_found" class="btn btn-outline"
+                style="margin-top: 1.5rem; width: fit-content; font-size: 0.8rem;">Quick Submit</a>
+        </div>
+
+        <div class="bento-card glass">
+            <div>
+                <div class="bento-icon">🔍</div>
+                <h3 class="bento-title">Search Items</h3>
+                <p class="bento-desc">Search through recently found items on campus.</p>
+            </div>
+            <div style="margin-top: 1.5rem; position: relative;">
+                <input type="text" placeholder="Search keys, ID..."
+                    style="width: 100%; border: 1.5px solid #e2e8f0; padding: 0.5rem 1rem; border-radius: 99px; outline: none; font-size: 0.8rem;">
+            </div>
+        </div>
+
+        <div class="bento-card glass">
+            <div>
+                <h3 class="bento-title">Campus Stats</h3>
+                <div class="stats-flex">
+                    <div class="stat-item">
+                        <div class="stat-val">124</div>
+                        <div class="stat-lab">Lost</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-val">98</div>
+                        <div class="stat-lab">Found</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-val">72</div>
+                        <div class="stat-lab">Returned</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bento-card glass">
+            <div>
+                <h3 class="bento-title">Top Helpers</h3>
+                <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem;">
+                        <span style="font-weight: 800; color: #fbbf24;">1st</span>
+                        <span>Rahul Sharma (3 returned)</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem;">
+                        <span style="font-weight: 800; color: #94a3b8;">2nd</span>
+                        <span>Ananya K. (2 returned)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bento-card glass" style="background: var(--primary-light);">
+            <div>
+                <h3 class="bento-title">Safety Tips</h3>
+                <p class="bento-desc" style="font-size: 0.8rem;">Keep your student ID and keys attached to your backpack
+                    at all times!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lost Items Section -->
+    <h2 class="section-title">Recently Lost Items</h2>
+    <div class="vertical-list">
+        {% for item in items if item['status'] == 'Lost' %}
+        <div class="horizon-card glass">
+            <img src="{{ url_for('static', filename='uploads/' + (item['item_image'] if item['item_image'] else 'default.png')) }}"
+                alt="{{ item['item_name'] }}">
+            <div class="horizon-card-body">
+                <span class="tag-badge tag-lost">Lost Report</span>
+                <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-dark);">{{
+                    item['item_name'] }}</h3>
+
+                <div style="margin-bottom: 1rem;">
+                    <span class="detail-label">Description</span>
+                    <p>{{ item['description'] }}</p>
+                </div>
+
+                <div style="display: flex; gap: 2rem; align-items: flex-end;">
+                    <div>
+                        <span class="detail-label">Last Seen</span>
+                        <span style="font-size: 0.9rem; font-weight: 500;">📍 {{ item['location'] }}</span>
+                    </div>
+                    <div>
+                        <span class="detail-label">Date Lost</span>
+                        <span style="font-size: 0.9rem; font-weight: 500;">📅 {{ item['date'] }}</span>
+                    </div>
+                    <a href="/item/{{ item['id'] }}" class="btn btn-outline"
+                        style="margin-left: auto; font-size: 0.8rem; padding: 0.4rem 1rem;">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Found Items Section -->
+    <h2 class="section-title">Recently Found Items</h2>
+    <div class="vertical-list">
+        {% for item in items if item['status'] == 'Found' %}
+        <div class="horizon-card glass">
+            <img src="{{ url_for('static', filename='uploads/' + (item['item_image'] if item['item_image'] else 'default.png')) }}"
+                alt="{{ item['item_name'] }}">
+            <div class="horizon-card-body">
+                <span class="tag-badge tag-found">Found Report</span>
+                <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-dark);">{{
+                    item['item_name'] }}</h3>
+
+                <div style="margin-bottom: 1rem;">
+                    <span class="detail-label">Item Details</span>
+                    <p>{{ item['description'] }}</p>
+                </div>
+
+                <div style="display: flex; gap: 2rem; align-items: flex-end;">
+                    <div>
+                        <span class="detail-label">Found At</span>
+                        <span style="font-size: 0.9rem; font-weight: 500;">📍 {{ item['location'] }}</span>
+                    </div>
+                    <div>
+                        <span class="detail-label">Date Found</span>
+                        <span style="font-size: 0.9rem; font-weight: 500;">📅 {{ item['date'] }}</span>
+                    </div>
+                    <a href="/item/{{ item['id'] }}" class="btn btn-primary"
+                        style="margin-left: auto; font-size: 0.8rem; padding: 0.4rem 1rem;">Full Details</a>
+                </div>
+            </div>
+
+            {% if item['finder_name'] %}
+            <div class="finder-portrait-box">
+                <img src="{{ url_for('static', filename='uploads/' + (item['finder_photo'] if item['finder_photo'] else 'default_profile.png')) }}"
+                    class="finder-img" alt="{{ item['finder_name'] }}">
+                <div class="finder-info">
+                    <span
+                        style="font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Found
+                        By</span>
+                    <h4>{{ item['finder_name'] }}</h4>
+                    <p class="finder-msg">✨ "Thank you {{ item['finder_name'].split(' ')[0] }} for helping return lost
+                        belongings and supporting our community."</p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Appreciation Section -->
+    <h2 class="section-title" style="text-align: center; margin-top: 3rem;">Campus Helper Spotlight</h2>
+    <div class="appreciation-grid">
+        <div class="helper-card glass">
+            <img src="https://ui-avatars.com/api/?name=Rahul+Sharma&size=200&background=eff6ff&color=3b82f6"
+                alt="Rahul Sharma">
+            <h3 style="font-size: 1.25rem; font-weight: 700;">Rahul Sharma</h3>
+            <p style="color: var(--primary); font-weight: 700; font-size: 0.9rem; margin: 0.5rem 0 1rem;">Returned 3
+                Items</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">"Helping others makes the campus better for
+                everyone."</p>
+        </div>
+        <!-- More helpers could be added here -->
+    </div>
+</div>
+{% endblock %}
